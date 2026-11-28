@@ -1,6 +1,7 @@
 /// @description Inserir descrição aqui
 // Você pode escrever seu código neste editor
 
+desenha_efeito_mola();
 
-draw_self();
 draw_text(x, y - 24, string(vida));
+

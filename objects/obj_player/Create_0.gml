@@ -48,8 +48,11 @@ timer_de_ataque = function()
             //informando a distancia pro dano ser aplicado 
             if (point_distance(x, y, other.x, other.y) <= other.raio_ataque)
             {
-                //rodando nosso sistema de screenshake no player
-                
+                if (instance_exists(oScreenshake))
+                {
+                    oScreenshake.treme = max(oScreenshake.treme, 4);
+                }
+                efeito_mola(1.35, 0.65);
                 vida -= other.dano_ataque;
             }
         }
