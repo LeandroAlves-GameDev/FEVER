@@ -2,7 +2,6 @@
 // Você pode escrever seu código neste editor
 
 
-pontos_ganho = 0;
 //variavel que faz eu ganhar pontos
 risco_perda = 0;   
 //variavel que define meu risco de perda
@@ -20,13 +19,18 @@ limite_inimigos = 8;
 //Criando um metodo para registrar os pontos
 registrar_ganho = function(_pontos, _risco)
 {
-    pontos_ganho += _pontos;
+    global.pontos_ganho += _pontos;
+    //nosso global.pontos_ganhos será somado ao parametro _pontos
     
+    //a mesma regra se aplica ao risco perda
     risco_perda += _risco;
+    //deixando suave o risco perda
     risco_perda = clamp(risco_perda, 0, max_risco);
     if(risco_perda >= max_risco)
     {
+        //se meu risco perda for maior que max_risco
         colapsou = true;
+        //então eu colapsei
     }
 }
 

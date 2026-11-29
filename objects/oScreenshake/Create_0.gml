@@ -5,7 +5,6 @@
 //Criando um sistema de screenshake para tremer a tela
 treme = 0
 
-
 //Criando um metodo Screenshake
 treme_tela = function()
 {
