@@ -1,6 +1,7 @@
 /// @description Inserir descrição aqui
 // Você pode escrever seu código neste editor
 
+desenha_sombra();
 
 draw_self();
 
@@ -18,3 +19,14 @@ draw_rectangle(x - _largura / 2, y - 28, x + _largura / 2, y - 22, false);
 draw_set_color(c_lime);
 draw_rectangle(x - _largura / 2, y - 28, x - _largura / 2 + (_largura * _pct), y - 22, false);
 draw_set_color(c_white);
+
+
+
+if (instance_exists(obj_player))
+{
+    draw_text(16, 100, "Dano: " + string(obj_player.dano_ataque));
+    draw_text(16, 120, "Raio: " + string(obj_player.raio_ataque));
+    draw_text(16, 140, "Tempo Atq: " + string(obj_player.tempo_ataque));
+    draw_text(16, 160, "Risco: " + string(global.risco_perda) + " / " + string(global.max_risco));
+    draw_text(16, 180, "Pontos: " + string(global.pontos_ganho));
+}

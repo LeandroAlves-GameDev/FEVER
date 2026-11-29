@@ -12,12 +12,15 @@ vel = 2;
 //criando uma variavel de raio 
 raio = 32;
 
+criando_sombra = noone;
+
 //Criando o metodo de movimentos do inimigos
 move_para_player = function()
 {
     //verificando se o player existe na room 
     if(instance_exists(obj_player))
     {
+        
         //calculando a distancia minha do player 
         var dist = point_distance(x, y, obj_player.x, obj_player.y)
         //rodando um novo if
@@ -32,7 +35,7 @@ move_para_player = function()
             x += dir_x;
             y += dir_y;
         }
-      
+        lado = (obj_player.x > x) ? 1 : -1;
     }
 }
 
@@ -42,12 +45,17 @@ tira_vida = function()
 {
     if(vida <= 0)
     {
+        var _ganho = 1;
+        
+        //criando um valor baixo pros pontos
         instance_exists(obj_controlador)
         {
-            obj_controlador.registrar_ganho(25, 4);
+            _ganho = obj_controlador.registrar_ganho(1, 1);
         }
+        
+        
         var txt_ganho = instance_create_layer(x - 16, y, "Detalhes", obj_texto_flutuante);
-        txt_ganho.texto = "+25 PTS";
+        txt_ganho.texto = "+" + string(_ganho) + " PTS";
         txt_ganho.cor = c_white;
         txt_ganho.tremor = 0.5;
         txt_ganho.pode_girar = true;
@@ -55,8 +63,17 @@ tira_vida = function()
         {
             oScreenshake.treme = max(oScreenshake.treme, 7);
         }
+        if (instance_exists(criando_sombra)) instance_destroy(criando_sombra);
         //se minha vida for menor ou igual a zero
         //então eu destruo o inimigo
         instance_destroy();
     }
+}
+
+
+//desenhando o efeito de sombre
+desenha_sombra = function()
+{
+    //chamando a sprite da sombra
+    draw_sprite(spr_sombra, 1, x, y + 7)
 }

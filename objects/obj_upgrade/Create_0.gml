@@ -3,3 +3,6 @@
 
 //Passando o metodo que squash 
 //inicia_efeito_mola();
+
+
+cria_caixa_dialogo = noone;

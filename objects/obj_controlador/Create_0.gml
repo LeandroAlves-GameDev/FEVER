@@ -3,9 +3,9 @@
 
 
 //variavel que faz eu ganhar pontos
-risco_perda = 0;   
+//risco_perda = 0;   
 //variavel que define meu risco de perda
-max_risco = 100;
+//max_risco = 100;
 player_invocado = false;
 colapsou = false;
 risco_passivo = 0;
@@ -19,19 +19,26 @@ limite_inimigos = 8;
 //Criando um metodo para registrar os pontos
 registrar_ganho = function(_pontos, _risco)
 {
-    global.pontos_ganho += _pontos;
-    //nosso global.pontos_ganhos será somado ao parametro _pontos
     
-    //a mesma regra se aplica ao risco perda
-    risco_perda += _risco;
+    var _total = _pontos;
+    if (global.upgrades.coleta_arriscada == 1) _total += 1;
+    if (global.upgrades.ganho_febril == 1)     _total += 1;
+    if (global.upgrades.cobica_curta == 1)     _total += 2;
+    if (global.upgrades.tudo_ou_nada == 1)     _total += 3;
+    if (global.upgrades.corte_de_ganho == 1)   _total = max(1, _total - 1);
+    global.pontos_ganho += _total;
     //deixando suave o risco perda
-    risco_perda = clamp(risco_perda, 0, max_risco);
-    if(risco_perda >= max_risco)
+    
+    
+    global.risco_perda = clamp(global.risco_perda + _risco, 0, global.max_risco);
+    if(global.risco_perda >= global.max_risco)
     {
         //se meu risco perda for maior que max_risco
         colapsou = true;
         //então eu colapsei
     }
+    
+    return _total;
 }
 
 
@@ -42,14 +49,19 @@ invoca_player = function()
     {
         //se o botão esquerdo do mouse foi pressionado 
         //então ele roda o seguinte if
-        if (!player_invocado && risco_perda < max_risco) 
+        if (!player_invocado && global.risco_perda < global.max_risco) 
         {
         	//se meu risco de perda for menor que max risco
             //então eu crio meu player
             instance_create_layer(mouse_x, mouse_y, "Player", obj_player);
             player_invocado = true;
-            //chamando meu metodo de registro
-            registrar_ganho(10, 15);
+            
+            var _risco_invocar = 2;
+            global.risco_perda = clamp(global.risco_perda + _risco_invocar, 0, global.max_risco);
+            if (global.risco_perda >= global.max_risco)
+            {
+                colapsou = true;
+            }
             
         }
     }

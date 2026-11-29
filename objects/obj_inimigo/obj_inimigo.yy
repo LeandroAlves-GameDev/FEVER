@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_inimigo",
-    "path":"sprites/spr_inimigo/spr_inimigo.yy",
+    "name":"spr_inimigo_1",
+    "path":"sprites/spr_inimigo_1/spr_inimigo_1.yy",
   },
   "spriteMaskId":null,
   "visible":true,

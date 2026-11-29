@@ -2,10 +2,9 @@
 // Você pode escrever seu código neste editor
 
 
-
 //Criando o sistema de vida do player
-vida = 50;
-vida_max = 50;
+vida = 30;
+vida_max = 30;
 
 
 //criando variaveis para nosso ataque
@@ -26,6 +25,7 @@ perde_vida = function()
     //rodando o if que tira a vida
     if(vida <= 0)
     {
+        ida_skill_tree();
         instance_destroy();
         exit;
     }
@@ -52,9 +52,41 @@ timer_de_ataque = function()
                 {
                     oScreenshake.treme = max(oScreenshake.treme, 4);
                 }
-                efeito_mola(1.35, 0.65);
+                efeito_mola(1.35, 1.2);
                 vida -= other.dano_ataque;
             }
         }
     }
 }
+
+//desenhando o efeito de sombre
+desenha_sombra = function()
+{
+    //chamando a sprite da sombra
+    draw_sprite(spr_sombra, 1, x, y + 7)
+}
+
+
+
+//criando um novo metodo para ir pra room da arvore ao morrer
+ida_skill_tree = function()
+{
+    //se eu zerei a minha vida
+    //então eu vou para a room arvore
+    if(vida <= 0)
+    {
+        //rodando nosso if para transicionar de sala
+        if(!instance_exists(obj_transicao)) 
+        {
+            //se minha instancia não existe
+            //então ele cria a minha instancia 
+            var _transicao = instance_create_depth(0, 0, -1000, obj_transicao);
+            _transicao.sala_destino = rm_arvore_habilidades;
+            show_debug_message("Botao clicado -> destino: " + room_get_name(_transicao.sala_destino));
+        }
+    }
+}
+
+
+aplicar_upgrades_player();
+timer_ataque = tempo_ataque; 

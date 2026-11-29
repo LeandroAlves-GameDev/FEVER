@@ -45,6 +45,20 @@ funciona_menu = function()
                 }
             }
             break;
+            //se cliquei no botão "Jogar"
+            case "Voltar":
+            {
+                //rodando nosso if para transicionar de sala
+                if(!instance_exists(obj_transicao))
+                {
+                    //se minha instancia não existe
+                    //então ele cria a minha instancia 
+                    var _transicao = instance_create_depth(0, 0, -1000, obj_transicao);
+                    _transicao.sala_destino = rm_jogo;
+                    show_debug_message("Botao clicado -> destino: " + room_get_name(_transicao.sala_destino));
+                }
+            }
+            break;
             //se eu cliquei em sair 
             case "Sair":
             {

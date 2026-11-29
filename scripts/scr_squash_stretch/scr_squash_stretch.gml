@@ -6,6 +6,7 @@ function inicia_efeito_mola()
 {
     xscale = 1;
     yscale = 1
+    lado = 1;
 }
 
 function efeito_mola(_xscale = 1, _yscale = 1)
@@ -22,5 +23,5 @@ function retorna_mola(_qtd = .1)
 
 function desenha_efeito_mola()
 {
-    draw_sprite_ext(sprite_index, image_index, x, y, xscale, yscale, image_angle, c_white, 1)
+    draw_sprite_ext(sprite_index, image_index, x, y, xscale * lado, yscale, image_angle, c_white, 1)
 }
