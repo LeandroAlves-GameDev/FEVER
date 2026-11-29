@@ -22,7 +22,7 @@ if (_qtd > 0 && level > 0)
 //desenhando nosso objeto
 draw_self();
 
-//desenha_efeito_mola();
+desenha_efeito_mola();
 
 //draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, 1, 1)
 //

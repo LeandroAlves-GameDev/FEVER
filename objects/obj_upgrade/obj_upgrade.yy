@@ -42,8 +42,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_habilidades_arvore",
-    "path":"sprites/spr_habilidades_arvore/spr_habilidades_arvore.yy",
+    "name":"spr_upgrade",
+    "path":"sprites/spr_upgrade/spr_upgrade.yy",
   },
   "spriteMaskId":null,
   "visible":true,

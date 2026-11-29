@@ -8,7 +8,7 @@ inicia_efeito_mola();
 vida = 30;
 vida_max = 30;
 //Dando uma velocidade para o inimigo 
-vel = 2;
+vel = 2.5;
 //criando uma variavel de raio 
 raio = 32;
 

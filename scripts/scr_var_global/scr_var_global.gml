@@ -5,7 +5,7 @@
 //Criando nossas variaveis de pontos para comprar habilidades
 global.pontos_ganho = 0;
 global.risco_perda  = 0;
-global.max_risco    = 40;
+global.max_risco    = 5;
 
 //Criando nossa estrutura de dados
 global.upgrades = 
@@ -113,5 +113,6 @@ function aplicar_upgrades_player()
 
     global.risco_perda = clamp(global.risco_perda, 0, global.max_risco);
 }
+
 
 

@@ -15,7 +15,7 @@ var _nome_chave = string_replace(string(variavel), "global.", "");
 if(_mouse_acima)
 {
     //chamando meu efeito mola
-    //efeito_mola(1.4, 1.4)
+    efeito_mola(1.4, 1.4)
     if (!instance_exists(cria_caixa_dialogo)) 
     {
         //se eu estou encima da habilidade, então ele cria a minha caixa de dialogo 
@@ -103,4 +103,4 @@ else
 }
 
 
-//retorna_mola();
+retorna_mola();

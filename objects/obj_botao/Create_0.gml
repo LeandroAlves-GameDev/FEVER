@@ -58,7 +58,7 @@ funciona_menu = function()
                     show_debug_message("Botao clicado -> destino: " + room_get_name(_transicao.sala_destino));
                 }
             }
-            break;
+            break;   
             //se eu cliquei em sair 
             case "Sair":
             {
@@ -79,10 +79,6 @@ desenha_menu = function()
     draw_set_valign(fa_middle);
     //informando a fonte que será usada para o texto
     draw_set_font(fnt_menu)
-    
-   
-    //desenhando nosso botão dentro do for 
-    draw_sprite_ext(spr_botao, image_index, x, y, 1, 1, 0, c_white, 1);
         
     //desenhando o texto do jogo
     draw_text_colour(x + 1, y + 1, texto, c_black, c_black, c_black, c_black, 1);

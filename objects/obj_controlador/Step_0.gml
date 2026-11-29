@@ -5,3 +5,6 @@ invoca_player();
 
 //chamando meu metodo no step
 tempo_spawn();
+
+
+verificar_game_over();

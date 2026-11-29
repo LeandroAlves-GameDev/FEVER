@@ -9,6 +9,7 @@
 player_invocado = false;
 colapsou = false;
 risco_passivo = 0;
+game_over_ativado = false;
 
 //Criando uma variavel de tempo para o spawn dos inimigos
 timer_spawn = 120;
@@ -56,7 +57,7 @@ invoca_player = function()
             instance_create_layer(mouse_x, mouse_y, "Player", obj_player);
             player_invocado = true;
             
-            var _risco_invocar = 2;
+            var _risco_invocar = 1;
             global.risco_perda = clamp(global.risco_perda + _risco_invocar, 0, global.max_risco);
             if (global.risco_perda >= global.max_risco)
             {
@@ -113,6 +114,29 @@ tempo_spawn = function()
            } 
            //ele vai criar os inimigos com base na posição do spawn_x e spawn_y 
            var criando_inimigos = instance_create_layer(spawn_x, spawn_y, "Inimigos", obj_inimigo);
+        }
+    }
+}
+
+verificar_game_over = function()
+{
+    if (game_over_ativado) exit;
+
+    if (colapsou || global.risco_perda >= global.max_risco)
+    {
+        colapsou = true;
+        game_over_ativado = true;
+
+        if (instance_exists(obj_hud)) instance_destroy(obj_hud);
+
+        if (!instance_exists(obj_transicao))
+        {
+            var _transicao = instance_create_depth(0, 0, -1000, obj_transicao);
+            _transicao.sala_destino = rm_gameover;
+        }
+        else
+        {
+            room_goto(rm_gameover);
         }
     }
 }
